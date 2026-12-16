@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Enma • Music</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101211;color:#fafbf7;font:16px Arial,sans-serif;--lime:#c1fb8c}main,header,.deck{max-width:1130px;margin:auto;padding:0 5vw}header,.row,.deck,nav{display:flex;align-items:center;gap:14px}header{height:94px;justify-content:space-between}strong{font-size:29px;letter-spacing:-1.6px;display:flex;align-items:center;gap:9px}button,input,label{font:inherit;color:inherit;background:none;border:0;cursor:pointer}button,label,input[type=search]{padding:11px 17px;font-size:14px;border-radius:40px}input[type=search],label,.soft{background:#282c29}input[type=search]{cursor:text;width: min(36vw,310px)}button:hover,label:hover{background:#ffffff25}button:focus-visible,input:focus-visible{outline:2px solid var(--lime)}.on,.green,.green:hover{color:#11210b;background:var(--lime)}.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;background:#27392b;padding:40px}.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#081713ed,transparent 85%);z-index:-1}small{letter-spacing:3px;font-size:11px;font-weight:bold;color:var(--lime)}h1{font-size:clamp(40px,6vw,76px);letter-spacing:-.06em;margin:16px 0 6px}p,span{color:#b8bfba}p{margin:0 0 26px}.green{font-weight:bold;padding:14px 25px}nav{margin:24px 0 14px;gap:6px;overflow:auto}nav button{white-space:nowrap}#grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;padding-bottom:175px}article{min-width:0;position:relative}article button:first-child{width:100%;text-align:left;padding:0;border-radius:16px 16px 4px 4px}img{object-fit:cover;border-radius:15px;display:block}article img{aspect-ratio:1;width:100%;margin-bottom:13px}article b,.deck b,span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}article b{padding-right:32px;font-size:16px}span{margin-top:5px;font-size:13px}.heart{position:absolute;right:0;bottom:9px;font-size:23px;padding:3px;color:var(--lime)}footer{position:fixed;bottom:0;left:0;right:0;background:#1a1e1cf7;border-top:1px solid #ffffff15;padding:17px 0;backdrop-filter:blur(18px)}.deck{display:grid;grid-template-columns:1fr 1.6fr 1fr}.deck .row{min-width:0}.deck button{font-size:19px;padding:8px}.deck img{width:56px;height:56px;border-radius:9px}.mid{text-align:center}.mid .row{justify-content:center;gap:8px;font-size:11px;color:#bec6c1}input[type=range]{accent-color:var(--lime);width:100%;height:4px}#toggle{width:45px;height:45px;border-radius:50%}.right{justify-content:flex-end}.right input{max-width:95px}.active{color:var(--lime)}h2{letter-spacing:-.7px}
+@media(max-width:760px){header{height:80px;gap:6px}strong{font-size:22px}label{white-space:nowrap;font-size:12px;padding:10px}#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.hero{padding:28px 20px}.deck{grid-template-columns:1fr 1.25fr;gap:4px}.deck .right{display:none}.deck img{width:38px;height:38px}.deck button{padding:5px;font-size:16px}.deck .row{gap:6px}nav button{padding:10px 12px}.deck b{font-size:14px}#toggle{width:36px;height:36px}}
+</style>
+<header><strong><svg width="32" height="34" viewBox="0 0 32 34" stroke="#c1fb8c" stroke-width="5" stroke-linecap="round"><path d="M3 15v4M11 7v20M19 4h10M19 17h6M19 30h10"/></svg>Enma</strong><input id="search" type="search" placeholder="Search music" aria-label="Search music"><label>＋ Import<input id="files" type="file" multiple accept="audio/*" hidden></label></header>
+<main><section class="hero"><img id="banner" alt=""><small>ENMA ORIGINALS</small><h1>Afterglow</h1><p>Five ambient studies · 2 min 30 sec</p><button class="green" id="mix">▶　Play mix</button></section>
+<nav><button class="on">All music</button><button>Liked</button><button>Imported</button><button>Queue</button></nav>
+<h2 id="heading">Your library</h2><div id="grid"></div></main>
+<footer><div class="deck"><div class="row"><img id="art" alt=""><div style="min-width:0"><b id="title"></b><span id="artist"></span></div></div>
+<div class="mid"><button id="shuffle" aria-label="Shuffle">⤨</button><button id="prev" aria-label="Previous">◀◀</button> <button class="green" id="toggle" aria-label="Play or pause">▶</button> <button id="next" aria-label="Next">▶▶</button><button id="repeat" aria-label="Repeat track">↻</button>
+<div class="row"><time id="elapsed">0:00</time><input id="seek" type="range" min="0" max="30" step=".05" value="0" aria-label="Seek"><time id="duration">0:30</time></div></div>
+<div class="row right"><button id="mute" aria-label="Mute">◖))</button><input type="range" id="volume" value=".7" min="0" max="1" step=".01" aria-label="Volume"></div></div></footer>
+<script>
+const $=id=>document.getElementById(id), audio=new Audio(), tabs=[...document.querySelectorAll('nav button')]
+function cover(i,wide=false){
+ const c=document.createElement('canvas'),w=c.width=wide?1600:520,h=c.height=520,g=c.getContext('2d')
+ const [sky,haze,sun,land]=[['#0c4543','#c2da89','#fff8ba','#082c2d'],['#412360','#fca18d','#ffdbae','#211037'],['#14335b','#9abdd8','#fffbee','#0a1830'],['#902f31','#ffba64','#ffeab7','#42141b'],['#312858','#b0a4ef','#f0e9ff','#1c1645']][i%5]
+ let grad=g.createLinearGradient(0,0,0,410);grad.addColorStop(0,sky);grad.addColorStop(1,haze);g.fillStyle=grad;g.fillRect(0,0,w,h)
+ g.fillStyle=sun;g.beginPath();g.arc(w*(wide?.75:.36+i*.07),195+30*Math.sin(i*5),wide?124:95,0,7);g.fill()
+ for(let j=0;j<7;j++){g.fillStyle=land;g.globalAlpha=.22+j*.11;g.beginPath();g.moveTo(0,h)
+ for(let x=0;x<=w;x++){let y=260+j*37;for(let k=1;k<110;k*=2)y+=64/k*Math.sin(x*k*.01+j*13+k*42+i*7);g.lineTo(x,y)}
+ g.lineTo(w,h);g.fill()}
+ let data=g.getImageData(0,0,w,h);for(let a=0;a<data.data.length;a+=4){let v=Math.random()*24-12;for(let b=0;b<3;b++)data.data[a+b]+=v}g.putImageData(data,0,0);return c.toDataURL('image/jpeg',.91)
+}
+$('banner').src=cover(0,true)
+const tracks=['Fern Valley','Rose Quartz','Low Tide','Ember Sky','Blue Hour'].map((name,i)=>({name,by:'Enma Studio',img:cover(i)}))
+function song(i){
+ const rate=22050,n=30*rate,buf=new ArrayBuffer(44+n*2),d=new DataView(buf)
+ function tag(p,s){for(let ch of s)d.setUint8(p++,ch.charCodeAt(0))}
+ tag(0,'RIFF');tag(8,'WAVEfmt ');tag(36,'data')
+ for(let [p,v] of [[4,n*2+36],[16,16],[24,rate],[28,rate*2],[40,n*2]])d.setUint32(p,v,true)
+ for(let [p,v] of [[20,1],[22,1],[32,2],[34,16]])d.setUint16(p,v,true)
+ const root=110*2**([0,5,-2,3,7][i]/12),notes=[0,7,12,16,19,21,24,28]
+ for(let x=0;x<n;x++){let t=x/rate,b=Math.floor(t/.75),s=0
+ for(let j=Math.max(0,b-7);j<=b;j++){let u=t-j*.75,f=root*2**(notes[(j*(3+i*2)+Math.floor(j/4)+i)%8]/12),a=6.283185*f*u
+ s+=(Math.sin(a)+.32*Math.sin(a*2.002)+.4*Math.sin(a*1.003))*Math.exp(-1.35*u)*Math.min(1,u*22)}
+ s+=.45*Math.sin(Math.PI*root*t)*Math.sin(t*1.047)**2
+ d.setInt16(44+2*x,Math.tanh(s*.49)*24000*Math.min(1,t*3,(30-t)/2),true)}
+ return URL.createObjectURL(new Blob([buf],{type:'audio/wav'}))
+}
+let likes=[],view=0,current=0,queue=tracks.map((_,i)=>i),random=false
+try{likes=JSON.parse(localStorage.enmaLikes||'[]')}catch{}
+function render(){
+ tabs.forEach((t,i)=>t.classList.toggle('on',view===i))
+ $('heading').textContent=['Your library','Liked songs','Imported music','Play queue'][view]
+ const grid=$('grid');grid.replaceChildren()
+ for(let i of view===3?queue:tracks.keys()){
+ const t=tracks[i],liked=likes.includes(t.name)
+ if(view===1&&!liked||view===2&&!t.file||!t.name.toLowerCase().includes($('search').value.toLowerCase()))continue
+ let card=document.createElement('article');card.innerHTML='<button><img alt=""><b></b><span></span></button><button class="heart" aria-label="Like"></button>'
+ let [play,heart]=card.querySelectorAll('button');play.querySelector('img').src=t.img;play.querySelector('b').textContent=t.name;play.querySelector('span').textContent=t.by;play.classList.toggle('active',i===current);play.onclick=()=>{if(view!==3)setQueue([...grid.children].map(el=>+el.dataset.id),i);start(i)}
+ heart.textContent=liked?'♥':'♡';heart.setAttribute('aria-pressed',liked);heart.onclick=()=>{likes=liked?likes.filter(x=>x!==t.name):[...likes,t.name];try{localStorage.enmaLikes=JSON.stringify(likes)}catch{}render()}
+ card.dataset.id=i;grid.append(card)}
+ if(!grid.children.length)grid.textContent=$('search').value?'No matches':view===1?'Tap ♡ to save music.':'Import audio files to listen here.'
+}
+function start(i,play=true){current=i;let t=tracks[i];$('title').textContent=t.name;$('artist').textContent=t.by;$('art').src=t.img;audio.src=t.url??=song(i);render();if(play)resume()}
+function resume(){audio.play().catch(e=>{if(e.name!=='AbortError')$('artist').textContent='Playback unavailable'})}
+function step(n){let pos=queue.indexOf(current);start(queue[(pos+n+queue.length)%queue.length])}
+$('mix').onclick=()=>{setQueue([0,1,2,3,4],0);start(0)}
+$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);audio.onended=()=>step(1)
+$('toggle').onclick=()=>audio.paused?resume():audio.pause()
+audio.onplay=()=>$('toggle').textContent='Ⅱ';audio.onpause=()=>$('toggle').textContent='▶'
+$('repeat').onclick=()=>{audio.loop=!audio.loop;$('repeat').classList.toggle('active',audio.loop)}
+let ordered=queue.slice()
+function setQueue(list,first){
+ ordered=list.slice();queue=list.slice()
+ if(!random)return
+ queue.splice(queue.indexOf(first),1)
+ for(let i=queue.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]]}
+ queue.unshift(first)
+}
+$('shuffle').onclick=()=>{random=!random;$('shuffle').classList.toggle('active',random);setQueue(ordered,current);render()}
+function time(t){return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
+audio.ontimeupdate=()=>{$('elapsed').textContent=time(audio.currentTime);$('seek').value=audio.currentTime}
+audio.onloadedmetadata=()=>{$('duration').textContent=time(audio.duration);$('seek').max=audio.duration}
+$('seek').oninput=e=>audio.currentTime=+e.target.value;audio.volume=.7
+$('volume').oninput=e=>audio.volume=+e.target.value;$('mute').onclick=()=>{audio.muted=!audio.muted;$('mute').textContent=audio.muted?'×':'◖))'}
+tabs.forEach((tab,i)=>tab.onclick=()=>{view=i;$('search').value='';render()})
+$('search').oninput=render
+$('files').onchange=e=>{for(let f of e.target.files)tracks.push({name:f.name.replace(/\.[^.]+$/,''),by:'Local audio',img:tracks[tracks.length%5].img,file:true,url:URL.createObjectURL(f)});e.target.value='';tabs[2].click()}
+start(0,false)
+</script></html>
