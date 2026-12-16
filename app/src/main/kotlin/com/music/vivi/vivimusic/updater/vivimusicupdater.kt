@@ -310,7 +310,7 @@ fun UpdateScreen(navController: NavHostController) {
                                                 }
                                             } else {
                                                 val targetApkName = if (BuildConfig.FLAVOR.contains("foss", ignoreCase = true)) "izzydroid-universal-foss-release.apk" else "vivi.apk"
-                                                val urlToDownload = currentStatus.apkUrl ?: "https://github.com/vivizzz007/vivi-music/releases/download/${currentStatus.version}/$targetApkName"
+                                                val urlToDownload = currentStatus.apkUrl ?: "https://github.com/ch-sathya/Music/releases/download/${currentStatus.version}/$targetApkName"
                                                 
                                                 if (BuildConfig.FLAVOR.contains("foss", ignoreCase = true)) {
                                                     val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse(urlToDownload))

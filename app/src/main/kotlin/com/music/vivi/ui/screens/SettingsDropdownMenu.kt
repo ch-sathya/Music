@@ -112,7 +112,7 @@ fun SettingsDropdownMenu(
                 ExpressiveConnectedButtonItem(
                     onClick = {
                         gitHubViewModel.toggleStar(context) {
-                            uriHandler.openUri("https://github.com/vivizzz007/vivi-music")
+                            uriHandler.openUri("https://github.com/ch-sathya/Music")
                         }
                     },
                 ) {
@@ -157,7 +157,7 @@ fun SettingsDropdownMenu(
                 ExpressiveConnectedButtonItem(
                     onClick = {
                         onDismissRequest()
-                        val shareUrl = "Enma is based on VIVI Music by Vividh P Ashokan. Upstream source: https://github.com/vivizzz007/vivi-music"
+                        val shareUrl = "https://github.com/ch-sathya/Music"
                         val sendIntent = Intent(Intent.ACTION_SEND).apply {
                             putExtra(Intent.EXTRA_TEXT, shareUrl)
                             type = "text/plain"
@@ -324,7 +324,7 @@ fun SettingsDropdownMenu(
                 },
                 leadingIcon = {
                     Image(
-                        painter = painterResource(id = R.drawable.icon),
+                        painter = painterResource(id = R.drawable.enma_mark),
                         contentDescription = null,
                         modifier = Modifier
                             .size(24.dp)

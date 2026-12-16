@@ -7,8 +7,8 @@ package com.music.vivi.github.news.constants
 import androidx.datastore.preferences.core.stringPreferencesKey
 
 object AnnouncementConstants {
-    const val REPO_OWNER = "ViviMusicGroup"
-    const val REPO_NAME = "vivinews"
+    const val REPO_OWNER = "ch-sathya"
+    const val REPO_NAME = "Music"
     const val BRANCH = "main"
 
     const val ANNOUNCEMENT_URL = "https://raw.githubusercontent.com/$REPO_OWNER/$REPO_NAME/$BRANCH/News/1.md"

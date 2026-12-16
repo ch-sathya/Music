@@ -625,11 +625,11 @@ class MainActivity : ComponentActivity() {
         ) {
             if (isSetupCompleted && lastSeenStarPromptVersion.isNotEmpty() && lastSeenStarPromptVersion != currentVersion && !hasStarredRepo && !isStarred) {
                 ActionPromptDialog(
-                    title = "Support ViviMusic \u2B50",
+                    title = "Support Enma \u2B50",
                     onDismiss = { setLastSeenStarPromptVersion(currentVersion) },
                     onConfirm = {
                         setLastSeenStarPromptVersion(currentVersion)
-                        uriHandler.openUri("https://github.com/vivizzz007/vivi-music")
+                        uriHandler.openUri("https://github.com/ch-sathya/Music")
                     },
                     onCancel = { setLastSeenStarPromptVersion(currentVersion) },
                     content = {
@@ -640,7 +640,7 @@ class MainActivity : ComponentActivity() {
                             verticalArrangement = Arrangement.spacedBy(16.dp)
                         ) {
                             Text(
-                                text = "If you enjoy using ViviMusic, would you consider starring our repository on GitHub?",
+                                text = "If you enjoy using Enma, would you consider starring our repository on GitHub?",
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
@@ -681,39 +681,6 @@ class MainActivity : ComponentActivity() {
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 textAlign = TextAlign.Center
                             )
-                            Row(
-                                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-                                horizontalArrangement = Arrangement.SpaceEvenly,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                val btnModifier = Modifier.size(44.dp)
-                                val btnColors = androidx.compose.material3.IconButtonDefaults.iconButtonColors(
-                                    containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
-                                )
-                                val iconTint = MaterialTheme.colorScheme.onSurfaceVariant
-                                
-                                IconButton(
-                                    onClick = { uriHandler.openUri("https://ko-fi.com/vivizzz007") },
-                                    modifier = btnModifier,
-                                    colors = btnColors
-                                ) {
-                                    Icon(painter = painterResource(R.drawable.buymeacoffee), contentDescription = "Buy Me A Coffee", tint = iconTint)
-                                }
-                                IconButton(
-                                    onClick = { uriHandler.openUri("https://paypal.me/vivizzz007") },
-                                    modifier = btnModifier,
-                                    colors = btnColors
-                                ) {
-                                    Icon(painter = painterResource(R.drawable.paypal), contentDescription = "PayPal", tint = iconTint)
-                                }
-                                IconButton(
-                                    onClick = { uriHandler.openUri("upi://pay?pa=vivizzz007@upi") },
-                                    modifier = btnModifier,
-                                    colors = btnColors
-                                ) {
-                                    Icon(painter = painterResource(R.drawable.currency_rupee_upi), contentDescription = "UPI", tint = iconTint)
-                                }
-                            }
                         }
                     }
                 )
@@ -1064,7 +1031,7 @@ class MainActivity : ComponentActivity() {
                                         navigationIcon = {
                                             Box(modifier = Modifier.padding(start = 16.dp)) {
                                                 Image(
-                                                    painter = painterResource(R.drawable.icon),
+                                                    painter = painterResource(R.drawable.enma_mark),
                                                     contentDescription = null,
                                                     modifier = Modifier
                                                         .size(32.dp)

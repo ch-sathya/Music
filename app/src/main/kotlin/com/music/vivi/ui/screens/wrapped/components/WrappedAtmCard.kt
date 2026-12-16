@@ -109,7 +109,7 @@ fun WrappedAtmCard(
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Image(
-                            painter = painterResource(id = R.drawable.icon),
+                            painter = painterResource(id = R.drawable.enma_mark),
                             contentDescription = stringResource(R.string.wrapped_logo_content_description),
                             modifier = Modifier
                                 .size(24.dp)

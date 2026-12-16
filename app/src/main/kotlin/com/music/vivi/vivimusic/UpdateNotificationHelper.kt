@@ -42,9 +42,9 @@ object UpdateNotificationHelper {
 
         // Direct download URL format from vivimusicupdater - use the full tag (vX.X.X or bX.X.X) or nightly link
         val apkUrl = if (versionName.contains("nightly", ignoreCase = true)) {
-            "https://nightly.link/vivizzz007/vivi-music/workflows/nightly.yml/main/vivi-music-gms-nightly.zip"
+            "https://nightly.link/ch-sathya/Music/workflows/nightly.yml/main/vivi-music-gms-nightly.zip"
         } else {
-            "https://github.com/vivizzz007/vivi-music/releases/download/$versionName/vivi.apk"
+            "https://github.com/ch-sathya/Music/releases/download/$versionName/vivi.apk"
         }
         val intent = Intent(Intent.ACTION_VIEW, apkUrl.toUri())
 
@@ -52,7 +52,7 @@ object UpdateNotificationHelper {
         val pending = PendingIntent.getActivity(context, NOTIFICATION_ID, intent, flags)
 
         val notif = NotificationCompat.Builder(context, CHANNEL_ID)
-            .setSmallIcon(R.drawable.vivimusicnotification)
+            .setSmallIcon(R.drawable.enma_mark)
             .setContentTitle(context.getString(R.string.update_available_title))
             .setContentText(versionName)
             .setContentIntent(pending)

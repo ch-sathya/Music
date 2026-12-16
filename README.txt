@@ -8,9 +8,8 @@ Modified 2026-12-16. See LICENSE for redistribution terms.
 Enma adds a separate app identity (app.enma.music, with .debug for debug
 builds), adaptive icon, Material palette and welcome branding. Backup and
 diagnostic files use Download/Enma. Upstream release checks are disabled.
-Original Kotlin namespaces, credits, translations and some links to VIVI
-services remain. Upstream privacy information describes the original app.
-Review integrations before distributing a build.
+Credits and original Kotlin namespaces are retained. External integrations
+may reference upstream servers. The app includes its privacy notice locally.
 
 Build
 -----
@@ -34,3 +33,15 @@ mobile apps can be extracted. Do not use private server credentials.
 The separate Enma.html file is a standalone local browser player. It
 generates five short tracks offline and imports local audio for the current
 session. It does not connect to YouTube or share data with Android.
+
+Release 7.0.5
+-------------
+For a signed release, set ENMA_KEYSTORE to the absolute path of your private
+keystore and provide KEY_ALIAS, STORE_PASSWORD and KEY_PASSWORD in the build
+environment. Keep a secure backup of the key outside Git. Run
+
+    bash gradlew :app:assembleUniversalFossRelease --no-configuration-cache
+
+Verify the signer before distributing an APK. Without the release keystore
+the development fallback uses the local debug key. The manual Actions job
+builds the separate debug package only.

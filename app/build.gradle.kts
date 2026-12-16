@@ -25,9 +25,9 @@ android {
         applicationId = "app.enma.music"
         minSdk = 26
         targetSdk = 37
-        versionCode = 83
+        versionCode = 84
         val betaVersionName = project.findProperty("betaVersionName") as String?
-        versionName = betaVersionName ?: "7.0.4"
+        versionName = betaVersionName ?: "7.0.5"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
@@ -95,7 +95,7 @@ android {
         keyPassword = "android"
     }
     create("release") {
-        val keystoreFile = file("keystore/release.keystore")
+        val keystoreFile = file(System.getenv("ENMA_KEYSTORE") ?: "keystore/release.keystore")
         if (keystoreFile.exists()) {
             storeFile = keystoreFile
             storePassword = System.getenv("STORE_PASSWORD")
@@ -107,12 +107,12 @@ android {
 
 buildTypes {
     release {
-        signingConfig = if (file("keystore/release.keystore").exists())
+        signingConfig = if (file(System.getenv("ENMA_KEYSTORE") ?: "keystore/release.keystore").exists())
             signingConfigs.getByName("release")
         else
             signingConfigs.getByName("debug")
-        isMinifyEnabled = true
-        isShrinkResources = true
+        isMinifyEnabled = false
+        isShrinkResources = false
         isCrunchPngs = true
         isDebuggable = false
         proguardFiles(
@@ -168,7 +168,7 @@ buildTypes {
 
     packaging {
         jniLibs {
-            useLegacyPackaging = false
+            useLegacyPackaging = true
             keepDebugSymbols += listOf(
                 "**/libandroidx.graphics.path.so",
                 "**/libdatastore_shared_counter.so"

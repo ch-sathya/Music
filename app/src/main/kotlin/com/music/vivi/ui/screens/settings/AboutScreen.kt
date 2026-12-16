@@ -93,7 +93,6 @@ fun AboutScreen(
     val uriHandler = LocalUriHandler.current
     val context = LocalContext.current
     val (_, onSetupCompletedChange) = rememberPreference(SetupWizardCompletedKey, defaultValue = true)
-    var showSupportDialog by remember { mutableStateOf(false) }
     val unknownString = stringResource(R.string.unknown)
 
     val cloverShape = MaterialShapes.Clover4Leaf.toShape()
@@ -131,7 +130,7 @@ fun AboutScreen(
             ListItem(
                 leadingContent = {
                     Image(
-                        painter = painterResource(R.drawable.icon),
+                        painter = painterResource(R.drawable.enma_mark),
                         contentDescription = null,
                         modifier = Modifier
                             .size(40.dp)
@@ -158,7 +157,7 @@ fun AboutScreen(
                 },
                 trailingContent = {
                     androidx.compose.material3.IconButton(
-                        onClick = { uriHandler.safeOpenUri(context, "https://github.com/vivizzz007/vivi-music") },
+                        onClick = { uriHandler.safeOpenUri(context, "https://github.com/ch-sathya/Music") },
                         colors = IconButtonDefaults.iconButtonColors(
                             containerColor = MaterialTheme.colorScheme.primaryContainer
                         )
@@ -178,68 +177,6 @@ fun AboutScreen(
         // Developer Section
         ExpressiveSettingGroup(
             items = listOf(
-                Material3SettingsItem(
-                    title = {
-                        Text(
-                            text = stringResource(R.string.developer_name),
-                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                    },
-                    description = {
-                        Surface(
-                            modifier = Modifier.padding(top = 4.dp),
-                            shape = CircleShape,
-                            color = MaterialTheme.colorScheme.secondaryContainer,
-                            contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(16.dp)
-                                        .clip(cookieShape)
-                                        .background(MaterialTheme.colorScheme.secondary),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Icon(
-                                        painter = painterResource(R.drawable.check),
-                                        contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.onSecondary,
-                                        modifier = Modifier.size(10.dp)
-                                    )
-                                }
-                                Spacer(modifier = Modifier.width(6.dp))
-                                Text(
-                                    text = stringResource(R.string.app_developer),
-                                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                                    color = MaterialTheme.colorScheme.onSecondaryContainer,
-                                )
-                            }
-                        }
-                    },
-                    leadingContent = {
-                        Image(
-                            painter = painterResource(R.drawable.dev),
-                            contentDescription = null,
-                            modifier = Modifier
-                                .size(24.dp)
-                                .clip(cookieShape),
-                            contentScale = ContentScale.Crop
-                        )
-                    },
-                    onClick = { uriHandler.safeOpenUri(context, "https://github.com/vivizzz007") },
-                    isExternalLink = true
-                ),
-                Material3SettingsItem(
-                    icon = painterResource(R.drawable.favorite),
-                    title = { Text(stringResource(R.string.support)) },
-                    searchKey = R.string.support,
-                    description = { Text(stringResource(R.string.support_desc)) },
-                    onClick = { showSupportDialog = true }
-                ),
                 Material3SettingsItem(
                     icon = painterResource(R.drawable.star),
                     title = { Text(stringResource(R.string.github_stars)) },
@@ -262,23 +199,16 @@ fun AboutScreen(
                             Text("...")
                         }
                     },
-                    onClick = { uriHandler.safeOpenUri(context, "https://github.com/vivizzz007/vivi-music") },
+                    onClick = { uriHandler.safeOpenUri(context, "https://github.com/ch-sathya/Music") },
                     isExternalLink = true
                 ),
                 Material3SettingsItem(
                     icon = painterResource(R.drawable.web_link),
                     title = { Text(stringResource(R.string.website)) },
                     searchKey = R.string.website,
-                    onClick = { uriHandler.safeOpenUri(context, "https://vivimusic.mkmdevilmi.workers.dev/") },
+                    onClick = { uriHandler.safeOpenUri(context, "https://github.com/ch-sathya/Music") },
                     isExternalLink = true
                 ),
-                Material3SettingsItem(
-                    icon = painterResource(R.drawable.telegram),
-                    title = { Text(stringResource(R.string.telegram_channel)) },
-                    searchKey = R.string.telegram_channel,
-                    onClick = { uriHandler.safeOpenUri(context, "https://t.me/vivimusicapp") },
-                    isExternalLink = true
-                )
             )
         )
 //        Spacer(modifier = Modifier.height(10.dp))
@@ -329,21 +259,12 @@ fun AboutScreen(
                     icon = painterResource(R.drawable.license_vivi),
                     title = { Text(stringResource(R.string.license)) },
                     searchKey = R.string.license,
-                    onClick = { uriHandler.safeOpenUri(context, "https://github.com/vivizzz007/vivi-music/blob/main/LICENSE") },
+                    onClick = { uriHandler.safeOpenUri(context, "https://github.com/ch-sathya/Music/blob/main/LICENSE") },
                     isExternalLink = true
                 ),
             )
         )
         Spacer(modifier = Modifier.height(10.dp))
-    }
-
-    if (showSupportDialog) {
-        SupportDialog(
-            onDismiss = { showSupportDialog = false },
-            onPayPal = { uriHandler.safeOpenUri(context, "https://www.paypal.me/vividhpashokan") },
-            onUPI = { uriHandler.safeOpenUri(context, "upi://pay?pa=vividhpashokan@axl&pn=Vividh P Ashokan") },
-            onCoffee = { uriHandler.safeOpenUri(context, "https://ko-fi.com/vividhpashokan") }
-        )
     }
 
     TopAppBar(
@@ -360,51 +281,4 @@ fun AboutScreen(
             }
         }
     )
-}
-
-
-@Composable
-private fun SupportDialog(
-    onDismiss: () -> Unit,
-    onPayPal: () -> Unit,
-    onUPI: () -> Unit,
-    onCoffee: () -> Unit
-) {
-    DialogBasic(
-        show = true,
-        title = "Donate",
-        dismissText = stringResource(android.R.string.cancel),
-        showOnlyDismissAction = true,
-        onDismiss = onDismiss
-    ) {
-        ExpressiveSettingGroup(
-            modifier = Modifier.padding(horizontal = 14.dp),
-            items = listOf(
-                Material3SettingsItem(
-                    leadingContent = { 
-                        Icon(painterResource(R.drawable.paypal), contentDescription = null, modifier = Modifier.size(24.dp), tint = MaterialTheme.colorScheme.primary)
-                    },
-                    title = { Text(stringResource(R.string.paypal)) },
-                    description = { Text("paypal.me/vividhpashokan") },
-                    onClick = { onPayPal(); onDismiss() }
-                ),
-                Material3SettingsItem(
-                    leadingContent = { 
-                        Icon(painterResource(R.drawable.currency_rupee_upi), contentDescription = null, modifier = Modifier.size(24.dp), tint = MaterialTheme.colorScheme.primary)
-                    },
-                    title = { Text(stringResource(R.string.upi)) },
-                    description = { Text("vividhpashokan@axl") },
-                    onClick = { onUPI(); onDismiss() }
-                ),
-                Material3SettingsItem(
-                    leadingContent = { 
-                        Icon(painterResource(R.drawable.buymeacoffee), contentDescription = null, modifier = Modifier.size(24.dp), tint = MaterialTheme.colorScheme.primary)
-                    },
-                    title = { Text(stringResource(R.string.kofi)) },
-                    description = { Text("ko-fi.com/vividhpashokan") },
-                    onClick = { onCoffee(); onDismiss() }
-                )
-            )
-        )
-    }
 }

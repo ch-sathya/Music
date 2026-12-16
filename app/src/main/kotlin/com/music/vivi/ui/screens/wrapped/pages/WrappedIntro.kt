@@ -114,7 +114,7 @@ fun WrappedIntro(onNext: () -> Unit) {
                     contentAlignment = Alignment.Center
                 ) {
                     Image(
-                        painter = painterResource(id = R.drawable.icon),
+                        painter = painterResource(id = R.drawable.enma_mark),
                         contentDescription = stringResource(id = R.string.wrapped_logo_content_description),
                         modifier = Modifier
                             .size(84.dp)

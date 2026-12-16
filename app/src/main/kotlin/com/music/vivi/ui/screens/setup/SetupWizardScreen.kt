@@ -220,8 +220,7 @@ fun SetupWizardScreen(
             loadPrivacyFailed = false
             withContext(Dispatchers.IO) {
                 try {
-                    val url = URL("https://raw.githubusercontent.com/vivizzz007/vivi-music/main/docs/privacy/PRIVACY.md")
-                    val fetched = url.openStream().bufferedReader().use { it.readText() }
+                    val fetched = context.assets.open("enma_privacy.txt").bufferedReader().use { it.readText() }
                     if (fetched.isNotBlank()) {
                         privacyText = fetched
                         loadPrivacyFailed = false
@@ -541,7 +540,7 @@ fun SetupWizardScreen(
                                         color = MaterialTheme.colorScheme.primaryContainer
                                     ) {
                                         Text(
-                                            text = "Based on VIVI by Vividh P Ashokan",
+                                            text = "Enma",
                                             modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
                                             fontSize = 12.sp,
                                             fontWeight = FontWeight.Bold,
@@ -1078,27 +1077,7 @@ fun SetupWizardScreen(
                                             )
                                         },
                                         onClick = {
-                                            uriHandler.safeOpenUri(context, "https://github.com/vivizzz007/vivi-music")
-                                        },
-                                        isExternalLink = true
-                                    ),
-                                    Material3SettingsItem(
-                                        icon = painterResource(R.drawable.telegram),
-                                        title = {
-                                            Text(
-                                                text = stringResource(R.string.telegram_channel),
-                                                fontWeight = FontWeight.Bold,
-                                                fontFamily = GoogleSansFlex
-                                            )
-                                        },
-                                        description = {
-                                            Text(
-                                                text = stringResource(R.string.setup_community_telegram_desc),
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                                            )
-                                        },
-                                        onClick = {
-                                            uriHandler.safeOpenUri(context, "https://t.me/vivimusicapp")
+                                            uriHandler.safeOpenUri(context, "https://github.com/ch-sathya/Music")
                                         },
                                         isExternalLink = true
                                     ),
@@ -1118,7 +1097,7 @@ fun SetupWizardScreen(
                                             )
                                         },
                                         onClick = {
-                                            uriHandler.safeOpenUri(context, "https://vivimusic.mkmdevilmi.workers.dev/")
+                                            uriHandler.safeOpenUri(context, "https://github.com/ch-sathya/Music")
                                         },
                                         isExternalLink = true
                                     )

@@ -1,0 +1,19 @@
+# Enma privacy and terms
+
+## Your library
+Enma stores listening history, settings, downloaded tracks and playlists on this device. Backups and exported files can remain in shared storage after uninstalling. You can manage listening history in Settings.
+
+## Online services
+Streaming, search, artwork, lyrics and recommendations send requests to media providers, including YouTube Music. These providers can receive your IP address, device details, queries and requested tracks. Their terms and privacy policies apply.
+
+## Optional features
+Account sign-in, sync, listening rooms, Discord presence and integrations may send account identifiers, library data or playback activity to external services. Use these options only if you want to share that information. Microphone access enables music recognition.
+
+## Your choices
+Review permissions in Android settings. Remove exports separately when clearing app data. Review diagnostic files for personal information before sharing them.
+
+## Terms
+Enma is an independent open-source client distributed under the GNU GPL version 3 without warranty. Use content only as authorized by its owners and the relevant services.
+
+Source and issues
+https://github.com/ch-sathya/Music

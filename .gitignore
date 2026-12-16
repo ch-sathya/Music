@@ -9,3 +9,6 @@ local.properties
 .env
 .externalNativeBuild/
 .cxx/
+
+*.p12
+*.pfx

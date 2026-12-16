@@ -116,11 +116,11 @@
     <string name="vivimusic_canvas_desc">Replaces the static album artwork in the player with a looping animated video when one is available for the current song</string>
     <string name="canvas_source">Motion artwork source</string>
     <string name="canvas_source_auto">Auto</string>
-    <string name="canvas_source_auto_desc">Tries Apple Music first, then falls back to ViviMusic and Tidal. Picks the best match for the current song automatically</string>
+    <string name="canvas_source_auto_desc">Tries Apple Music first, then falls back to Enma and Tidal. Picks the best match for the current song automatically</string>
     <string name="canvas_source_apple_music">Apple Music</string>
     <string name="canvas_source_apple_music_desc">Uses Apple Music&#8217;s animated visuals exclusively. Only shows a motion artwork if Apple Music has one for the playing song</string>
-    <string name="canvas_source_vivimusic">ViviMusic</string>
-    <string name="canvas_source_vivimusic_desc">Uses the ViviMusic curated motion artwork library exclusively. Only shows a motion artwork if one has been added for the playing song</string>
+    <string name="canvas_source_vivimusic">Enma</string>
+    <string name="canvas_source_vivimusic_desc">Uses the Enma curated motion artwork library exclusively. Only shows a motion artwork if one has been added for the playing song</string>
     <string name="canvas_source_tidal">Tidal</string>
     <string name="canvas_source_tidal_desc">Uses Tidal&#8217;s animated visuals exclusively. Only shows a motion artwork if Tidal has one for the playing song</string>
     <string name="enable_spotify_canvas">Enable Spotify Canvas</string>
@@ -576,7 +576,7 @@
     <string name="wrapped_ready_title">YOUR WRAPPED IS READY!</string>
     <string name="wrapped_ready_subtitle">Time to see what you loved this year.</string>
     <string name="wrapped_thank_you">Thank you for listening</string>
-    <string name="wrapped_special_thanks">Special thanks to Vividh for creating vivimusic</string>
+    <string name="wrapped_special_thanks">Enma</string>
     <string name="wrapped_close">Close wrapped</string>
     <string name="wrapped_playlist_title">Your %s Wrapped</string>
     <string name="wrapped_create_playlist">Create playlist</string>
@@ -611,7 +611,7 @@
     <string name="error_eq_apply_failed">Failed to apply EQ profile: %1$s</string>
 
     <!-- ViviEqualizer Strings -->
-    <string name="vivi_equalizer">ViviEqualizer</string>
+    <string name="vivi_equalizer">Enma Equalizer</string>
     <string name="vivi_equalizer_desc">Pro-grade acoustic tuning &amp; effects</string>
     <string name="eq_simple">Simple</string>
     <string name="eq_advanced">Advanced</string>
@@ -619,7 +619,7 @@
     <string name="eq_label_mid">Mids</string>
     <string name="eq_label_treble">Treble</string>
     <string name="eq_preset_flat">Flat</string>
-    <string name="eq_preset_vivi_signature">Vivi Signature</string>
+    <string name="eq_preset_vivi_signature">Enma Signature</string>
     <string name="eq_preset_acoustic">Acoustic</string>
     <string name="eq_preset_spatial">3D Stage</string>
     <string name="eq_preset_bass_boost">Bass Boost</string>
@@ -636,9 +636,9 @@
     <string name="eq_preset_dirac_music">Dirac Music</string>
     <string name="eq_preset_dirac_movie">Dirac Movie</string>
     <string name="eq_preset_dirac_game">Dirac Game</string>
-    <string name="eq_enable_title">ViviEqualizer</string>
+    <string name="eq_enable_title">Enma Equalizer</string>
     <string name="eq_enable_summary">Toggle professional audio processing</string>
-    <string name="eq_label_vivi">Vivi Signature</string>
+    <string name="eq_label_vivi">Enma Signature</string>
     <string name="eq_label_dolby">Dolby Atmos</string>
     <string name="eq_label_dirac">Dirac Audio</string>
     <string name="eq_reset">Reset</string>
@@ -656,9 +656,9 @@
     <string name="plays">plays</string>
     <string name="casting_to">Casting to %s</string>
     <string name="progress_percent">Progress %s%%</string>
-    <string name="listening_to_vivimusic">Listening to vivimusic</string>
+    <string name="listening_to_vivimusic">Listening to Enma</string>
     <string name="listen_on_youtube_music">Listen on YouTube Music</string>
-    <string name="visit_vivimusic">Visit vivimusic</string>
+    <string name="visit_vivimusic">Visit Enma</string>
     <string name="open">Open</string>
     <string name="failed_to_create_image">Failed to create image: %s</string>
     <string name="copied_title">Copied Title</string>
@@ -675,13 +675,13 @@
     <!-- Widget strings -->
     <string name="album_art">Album art</string>
     <string name="no_song_playing">No song playing</string>
-    <string name="tap_to_open">Tap to open vivimusic</string>
+    <string name="tap_to_open">Tap to open Enma</string>
     <string name="previous">Previous</string>
     <string name="play_pause">Play/Pause</string>
     <string name="next">Next</string>
     <string name="like">Like</string>
     <string name="not_playing">No song playing</string>
-    <string name="tap_to_play">Tap to open vivimusic</string>
+    <string name="tap_to_play">Tap to open Enma</string>
     <string name="widget_description">Music player widget with playback controls</string>
     <string name="queue_widget_description">Music player with queue preview</string>
     <string name="turntable_widget_description">Circular music widget with play and like controls</string>
@@ -920,7 +920,7 @@
     <string name="delete_from_history">Delete from history</string>
     <string name="re_listen">Re-listen</string>
     <string name="hold_to_recognize">Hold search icon to recognize music</string>
-    <string name="play_on_app">Play on vivimusic</string>
+    <string name="play_on_app">Play on Enma</string>
     <string name="recognized_track">Recognized Track</string>
 
     <!-- CSV Import Strings -->
@@ -972,9 +972,9 @@
     <string name="discord_rpc_preview">Rich Presence Preview</string>
     <string name="discord_presence">Presence</string>
     <string name="discord_connect_description">Sign in with Discord to share what you\'re listening to</string>
-    <string name="discord_playing_vivimusic">Playing vivimusic</string>
-    <string name="discord_watching_vivimusic">Watching vivimusic</string>
-    <string name="discord_competing_vivimusic">Competing in vivimusic</string>
+    <string name="discord_playing_vivimusic">Playing Enma</string>
+    <string name="discord_watching_vivimusic">Watching Enma</string>
+    <string name="discord_competing_vivimusic">Competing in Enma</string>
     <string name="discord_activity_name">Activity name</string>
     <string name="discord_activity_name_description">Custom name for the activity (leave empty for default)</string>
     <string name="discord_advanced_mode">Advanced mode</string>
@@ -1121,9 +1121,9 @@
     <string name="custom_font_weight_tap_to_set">Not set (tap to select .ttf / .otf)</string>
 
     <!-- YouTube Decryption / Cipher Settings -->
-    <string name="youtube_decryption_settings">Vivi-Extractor</string>
+    <string name="youtube_decryption_settings">Enma-Extractor</string>
     <string name="youtube_decryption_desc">Configure extractor settings</string>
-    <string name="youtube_decryption_support">Vivi-Extractor</string>
+    <string name="youtube_decryption_support">Enma-Extractor</string>
     <string name="youtube_decryption_support_desc">Automatically extracts YouTube playback configurations. Locked to Active.</string>
     <string name="auto_cipher_fetching">Automatic Updates</string>
     <string name="auto_cipher_fetching_desc">Fetch new extractor mappings in the background when issues are detected.</string>
@@ -1152,7 +1152,7 @@
     <string name="disabled">Disabled</string>
 
     <!-- Setup Wizard / Onboarding -->
-    <string name="setting_up_vivimusic">Setting up ViviMusic…</string>
+    <string name="setting_up_vivimusic">Setting up Enma…</string>
     <string name="skip">Skip</string>
 
     <!-- Data Saver -->
@@ -1292,14 +1292,14 @@
     <string name="setting_repair_desc">Troubleshoot streaming, playback, and cache issues</string>
     <string name="repair_mode_title">Repair mode</string>
     <string name="repair_mode_desc1">Repair mode helps resolve streaming failures, audio buffering, playback errors, and display issues by resetting stale stream URLs, corrupted audio chunks, and temporary caches.</string>
-    <string name="repair_mode_desc2">When repair is complete, a log is saved to vivimusic/repairtool for troubleshooting, and the app will return to its normal state.</string>
+    <string name="repair_mode_desc2">When repair is complete, a log is saved to Enma/repairtool for troubleshooting, and the app will return to its normal state.</string>
     <string name="repair_mode_info_note">Your music library, playlists, offline downloads, and account settings are safe and will not be erased. Only broken stream caches, expired playback links, audio format data, image thumbnails, and lyrics are refreshed to fix streaming and playback problems.</string>
     <string name="repair_mode_info_note_extra">After running repair, fresh stream connections, audio data, and artwork will automatically reload smoothly in the background as you listen.</string>
     <string name="repair_enter_btn">Enter repair mode</string>
     <string name="repairing_in_progress">Fixing issues, please wait…</string>
     <string name="repair_complete">Repair completed</string>
-    <string name="repair_log_saved">Repair completed. Log saved to vivimusic/repairtool</string>
-    <string name="crash_saved_note">The crash report has been automatically saved to vivimusic/crashlog</string>
+    <string name="repair_log_saved">Repair completed. Log saved to Enma/repairtool</string>
+    <string name="crash_saved_note">The crash report has been automatically saved to Enma/crashlog</string>
 
     <!-- YouTube Music Lyrics -->
     <string name="enable_youtube_lyrics">YouTube Music</string>

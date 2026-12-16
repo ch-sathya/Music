@@ -297,7 +297,7 @@ fun LyricsImageCard(
                 )
                 Spacer(modifier = Modifier.width(7.dp))
                 Image(
-                    painter = painterResource(id = R.drawable.icon),
+                    painter = painterResource(id = R.drawable.enma_mark),
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
