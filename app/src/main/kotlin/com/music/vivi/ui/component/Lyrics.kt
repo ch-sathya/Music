@@ -359,10 +359,14 @@ fun Lyrics(
         if (darkTheme == DarkMode.AUTO) isSystemInDarkTheme else darkTheme == DarkMode.ON
     }
 
-    val isSynced =
-        remember(lyrics) {
-            !lyrics.isNullOrEmpty() && LyricsUtils.getSyncType(lyrics) != LyricsUtils.SyncType.NONE
-        }
+    val timing = remember(lyrics) { LyricsUtils.getSyncType(lyrics.orEmpty()) }
+    val isSynced = timing != LyricsUtils.SyncType.NONE
+    val timingLabel = stringResource(when (timing) {
+        LyricsUtils.SyncType.WORD -> R.string.enma_word_sync
+        LyricsUtils.SyncType.LINE -> R.string.enma_line_sync
+        LyricsUtils.SyncType.NONE -> R.string.enma_plain_text
+    })
+    val sourceLabel = stringResource(R.string.enma_lyrics_source, lyricsEntity?.provider.orEmpty(), timingLabel)
 
     val lines = remember(lyrics, isSynced) {
         if (lyrics == null || lyrics == LYRICS_NOT_FOUND) {
@@ -1303,7 +1307,7 @@ fun Lyrics(
                             label = "lyricsProviderOffset"
                         )
                         Text(
-                            text = "Lyrics from ${lyricsEntity?.provider}",
+                            text = sourceLabel,
                             fontSize = 12.sp,
                             color = providerTextColor.copy(alpha = if (isInitialLayout) 0f else 0.6f),
                             modifier = Modifier
@@ -1543,7 +1547,7 @@ fun Lyrics(
             if (isLyricsProviderShown) {
                 item {
                     Text(
-                        text = "Lyrics from ${lyricsEntity?.provider}",
+                        text = sourceLabel,
                         fontSize = 12.sp,
                         color = providerTextColor.copy(alpha = 0.6f),
                         fontWeight = FontWeight.Medium,

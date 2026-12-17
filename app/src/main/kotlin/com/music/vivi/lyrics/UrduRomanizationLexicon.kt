@@ -157,7 +157,7 @@ internal object UrduRomanizationLexicon {
         "جاتا" to "jaata", "جاتی" to "jaati", "جاتے" to "jaate", "گیا" to "gaya", "گئی" to "gayi", "گئے" to "gaye",
         "آتا" to "aata", "آتی" to "aati", "آتے" to "aate",
         "کھو" to "kho", "کھویا" to "khoya", "کھوئے" to "khoye", "کھوئی" to "khoyi", "کھوئیں" to "khoyein", "کھونا" to "khona",
-        "سو" to "so", "سویا" to "soya", "سوئے" to "soye", "سوئی" to "soyi", "سوئیں" to "soyein", "سونا" to "sona",
+        "سویا" to "soya", "سوئے" to "soye", "سوئی" to "soyi", "سوئیں" to "soyein", "سونا" to "sona",
         "رو" to "ro", "رویا" to "roya", "روئے" to "roye", "روئی" to "royi", "روئیں" to "royein", "رونا" to "rona",
         "پا" to "paa", "پایا" to "paaya", "پائے" to "paaye", "پائی" to "paayi", "پائیں" to "paayein", "پانا" to "paana",
         "لا" to "laa", "لایا" to "laaya", "لائے" to "laaye", "لائی" to "laayi", "لائیں" to "laayein", "لانا" to "laana",

@@ -24,7 +24,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import javax.inject.Inject
 
 @HiltViewModel
@@ -70,23 +71,25 @@ constructor(
         duration: Int,
         album: String? = null,
     ) {
-        isLoading.value = true
-        results.value = emptyList()
         job?.cancel()
-        job =
-            viewModelScope.launch(Dispatchers.IO) {
+        results.value = emptyList()
+        isLoading.value = true
+        job = viewModelScope.launch {
+            try {
                 lyricsHelper.getAllLyrics(mediaId, title, artist, duration, album) { result ->
-                    results.update {
-                        it + result
-                    }
+                    results.update { it + result }
                 }
+            } finally {
+                currentCoroutineContext().ensureActive()
                 isLoading.value = false
             }
+        }
     }
 
     fun cancelSearch() {
         job?.cancel()
         job = null
+        isLoading.value = false
     }
 
     fun refetchLyrics(
@@ -95,13 +98,14 @@ constructor(
     ) {
         viewModelScope.launch(Dispatchers.IO) {
             lyricsHelper.clearCache(mediaMetadata.id)
-            database.query {
-                (lyricsEntity ?: LyricsEntity(mediaMetadata.id, "")).let(::delete)
+            val fetched = lyricsHelper.getLyrics(mediaMetadata)
+            if (fetched.lyrics == LyricsEntity.LYRICS_NOT_FOUND) return@launch
+            val updated = if (lyricsEntity != null && lyricsEntity.lyrics == fetched.lyrics && lyricsEntity.id == mediaMetadata.id) {
+                lyricsEntity.copy(provider = fetched.provider)
+            } else {
+                LyricsEntity(mediaMetadata.id, fetched.lyrics, fetched.provider)
             }
-            val lyricsWithProvider = lyricsHelper.getLyrics(mediaMetadata)
-            database.query {
-                upsert(LyricsEntity(mediaMetadata.id, lyricsWithProvider.lyrics, lyricsWithProvider.provider))
-            }
+            database.query { upsert(updated) }
         }
     }
 }

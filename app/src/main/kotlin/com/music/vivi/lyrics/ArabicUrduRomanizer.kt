@@ -346,6 +346,8 @@ object ArabicUrduRomanizer {
         if (clean.isEmpty()) return ""
 
         val bare = stripDiacritics(clean)
+        // A final tanwin alone does not supply the missing stem vowels.
+        if (bare == "شكرا" && FATHATAN in clean) return "shukran"
         val voweled = hasExplicitHarakat(clean)
 
         if (!voweled) {
@@ -637,6 +639,8 @@ object ArabicUrduRomanizer {
                 (prevBare in TU_TRAILING_VERB_PREV && nextBare == null)
             if (isSecondPersonTu) "tu" else "to"
         }
+        // Distinguish the verb for sleep from the number one hundred.
+        "سو" -> if (nextBare == null || nextBare in setOf("جا", "جاؤ", "گیا", "گئی", "گئے", "رہا", "رہی", "رہے", "لے", "جانا", "کر")) "so" else "sau"
         "دکھ" -> {
             if (nextBare in DIKH_NEXT_WORDS) "dikh" else "dukh"
         }

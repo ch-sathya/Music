@@ -22,7 +22,13 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.channelFlow
+import kotlinx.coroutines.flow.buffer
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancel
@@ -71,25 +77,21 @@ constructor(
             override fun removeEldestEntry(eldest: Map.Entry<String, String>) = size > 100
         }
     )
-    private var currentLyricsJob: Job? = null
+
 
     private val helperScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val activeFetches = mutableMapOf<String, Deferred<LyricsWithProvider>>()
     private val fetchesMutex = Mutex()
 
-    fun clearCache(mediaId: String) {
-        cache.remove(mediaId)
-        isrcs.remove(mediaId)
-        helperScope.launch {
-            fetchesMutex.withLock {
-                activeFetches.remove(mediaId)?.cancel()
-            }
+    suspend fun clearCache(mediaId: String) {
+        fetchesMutex.withLock {
+            activeFetches.remove(mediaId)?.cancel()
+            cache.remove(mediaId)
+            isrcs.remove(mediaId)
         }
     }
 
     suspend fun getLyrics(mediaMetadata: MediaMetadata): LyricsWithProvider {
-        currentLyricsJob?.cancel()
-
         val cached = cache.get(mediaMetadata.id)?.firstOrNull()
         if (cached != null) {
             return LyricsWithProvider(cached.lyrics, cached.providerName)
@@ -116,12 +118,12 @@ constructor(
                     val preferences = context.dataStore.data.first()
                     val prioritizeSync = preferences[LyricsPrioritizeSyncAccuracyKey] ?: true
                     
-                    val providers = resolveLyricsProviders()
+                    val providers = resolveLyricsProviders().filter { it.isEnabled(context) }
                     val artistsStr = mediaMetadata.artists.joinToString { it.name }
 
                     // Resolve ISRC for exact recording match if BiniLyrics is enabled
                     val resolvedIsrc = isrcs[mediaMetadata.id] ?: withTimeoutOrNull(2500L) {
-                        if (providers.any { it.name == "BiniLyrics" || it.name == "Bini Lyrics" }) {
+                        if (BiniLyricsProvider in providers && LrcRedLyricsProvider in providers) {
                             BiniLyricsProvider.identify(
                                 mediaMetadata.title,
                                 artistsStr,
@@ -282,6 +284,7 @@ constructor(
                         }
                     }
 
+                    currentCoroutineContext().ensureActive()
                     if (bestLyrics != LYRICS_NOT_FOUND) {
                         cache.put(cacheKey, listOf(LyricsResult(bestProvider, bestLyrics)))
                     }
@@ -290,17 +293,14 @@ constructor(
             }
         }
 
-        return try {
-            val result = deferred.await()
-            if (result.lyrics != LYRICS_NOT_FOUND) {
-                cache.put(cacheKey, listOf(LyricsResult(result.provider, result.lyrics)))
-            }
-            result
-        } finally {
-            fetchesMutex.withLock {
-                activeFetches.remove(cacheKey)
+        deferred.invokeOnCompletion {
+            helperScope.launch {
+                fetchesMutex.withLock {
+                    if (activeFetches[cacheKey] === deferred) activeFetches.remove(cacheKey)
+                }
             }
         }
+        return deferred.await()
     }
 
     suspend fun getAllLyrics(
@@ -311,57 +311,31 @@ constructor(
         album: String? = null,
         callback: (LyricsResult) -> Unit,
     ) {
-        currentLyricsJob?.cancel()
-
-        // Independent cache key for getAllLyrics (separate from getLyrics's mediaMetadata.id key)
-        val cacheKey = "$songArtists-$songTitle".replace(" ", "")
-        cache.get(cacheKey)?.let { results ->
-            results.forEach {
-                callback(it)
-            }
-            return
-        }
-
-        // Check network connectivity before making network requests
-        // Use synchronous check as fallback if flow doesn't emit
-        val isNetworkAvailable = try {
-            networkConnectivity.isCurrentlyConnected()
-        } catch (e: Exception) {
-            // If network check fails, try to proceed anyway
-            true
-        }
-        
-        if (!isNetworkAvailable) {
-            // Still try to proceed in case of false negative
-            return
-        }
-
-        val allResult = mutableListOf<LyricsResult>()
-        val providers = resolveLyricsProviders()
-        currentLyricsJob = CoroutineScope(SupervisorJob()).launch {
-            providers.forEach { provider ->
-                if (provider.isEnabled(context)) {
-                    try {
-                        provider.getAllLyrics(mediaId, songTitle, songArtists, duration, album) { lyrics ->
-                            val result = LyricsResult(provider.name, lyrics)
-                            allResult += result
-                            callback(result)
+        // Explicit searches stay fresh and are cancelled with the menu that started them.
+        val slots = Semaphore(4)
+        val seen = mutableSetOf<LyricsResult>()
+        channelFlow<LyricsResult> {
+            resolveLyricsProviders().filter { it.isEnabled(context) }.forEach { provider ->
+                launch(Dispatchers.IO) {
+                    slots.withPermit {
+                        try {
+                            withTimeoutOrNull(5000L) {
+                                provider.getAllLyrics(mediaId, songTitle, songArtists, duration, album) { text ->
+                                    if (text.isNotBlank() && text != LYRICS_NOT_FOUND) {
+                                        trySend(LyricsResult(provider.name, text))
+                                    }
+                                }
+                            }
+                        } catch (error: Exception) {
+                            currentCoroutineContext().ensureActive()
+                            reportException(error)
                         }
-                    } catch (e: Exception) {
-                        // Catch network-related exceptions like UnresolvedAddressException
-                        reportException(e)
                     }
                 }
             }
-            cache.put(cacheKey, allResult)
+        }.flowOn(Dispatchers.IO).buffer(kotlinx.coroutines.channels.Channel.UNLIMITED).collect { result ->
+            if (seen.add(result)) callback(result)
         }
-
-        currentLyricsJob?.join()
-    }
-
-    fun cancelCurrentLyricsJob() {
-        currentLyricsJob?.cancel()
-        currentLyricsJob = null
     }
 
     companion object {

@@ -34,7 +34,7 @@ The separate Enma.html file is a standalone local browser player. It
 generates five short tracks offline and imports local audio for the current
 session. It does not connect to YouTube or share data with Android.
 
-Release 7.0.5
+Release 7.0.6
 -------------
 For a signed release, set ENMA_KEYSTORE to the absolute path of your private
 keystore and provide KEY_ALIAS, STORE_PASSWORD and KEY_PASSWORD in the build

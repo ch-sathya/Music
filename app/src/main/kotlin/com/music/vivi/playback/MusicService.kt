@@ -968,7 +968,7 @@ class MusicService :
             mediaMetadata to showLyrics
         }.collectLatest(scope) { (mediaMetadata, showLyrics) ->
             if (showLyrics && mediaMetadata != null && database.lyrics(mediaMetadata.id)
-                    .first() == null
+                    .first()?.lyrics.let { it == null || it == LyricsEntity.LYRICS_NOT_FOUND }
             ) {
                 val lyricsWithProvider = lyricsHelper.getLyrics(mediaMetadata)
                 database.query {

@@ -1,0 +1,6 @@
+<resources>
+    <string name="enma_word_sync">Word sync</string>
+    <string name="enma_line_sync">Line sync</string>
+    <string name="enma_plain_text">Plain text</string>
+    <string name="enma_lyrics_source">%1$s · %2$s</string>
+</resources>

@@ -7,6 +7,11 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ArabicUrduRomanizerTest {
+    @Test
+    fun distinguishesSleepFromHundred() {
+        assertEquals("so", ArabicUrduRomanizer.romanizeUrdu("سو جا").substringBefore(" "))
+        assertEquals("sau", ArabicUrduRomanizer.romanizeUrdu("سو روپ").substringBefore(" "))
+    }
 
     @Test
     fun classifiesArabicVsUrduAccurately() {

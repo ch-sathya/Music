@@ -1,19 +1,28 @@
-# Enma
+<p align="center"><img src="docs/brand/enma.png" width="132" alt="Enma logo"></p>
+<h1 align="center">Enma</h1>
+<p align="center">An Android music player with offline downloads, playlists and synchronized lyrics.</p>
+<p align="center"><a href="https://raw.githubusercontent.com/ch-sathya/Music/main/downloads/Enma.apk"><b>Download Enma 7.0.6</b></a> · <a href="docs/How-Enma-works.md">How it works</a> · <a href="docs/brand/enma.svg">Logo</a></p>
 
-[Download Enma for Android](https://raw.githubusercontent.com/ch-sathya/Music/main/downloads/Enma.apk) · [Browser player](https://raw.githubusercontent.com/ch-sathya/Music/main/Enma.html)
+## What changed in 7.0.6
 
-Enma 7.0.5 is a signed, universal Android music player for Android 8.0 and later. It includes playback, playlists, lyrics, offline downloads and an equalizer. Online features depend on third-party services.
+- See the lyric source and timing together, for example **LrcRed · Word sync**.
+- Search up to four lyric providers at once. Repeated results from the same provider appear once.
+- Keep saved lyrics when a refresh finds no replacement. Retry missing lyrics when returning to a track with lyrics enabled.
+- Read improved Latin-script spellings for Arabic and Urdu lyrics, including the distinction between the Urdu words for sleep and one hundred.
+- Recognize Enma by the new two-tone play symbol on the launcher, player, notifications and browser player.
 
 ## Install on Android
 
-1. Download **Enma.apk** using the link above. Open the downloaded file from Files.
-2. If Android asks for permission to install from this source, allow it only if you trust the file. You can revoke that permission after installation.
-3. Select **Install**. The release package is `app.enma.music`. An older debug copy can remain installed separately and its library stays separate.
+1. Download [Enma.apk](https://raw.githubusercontent.com/ch-sathya/Music/main/downloads/Enma.apk). The signed universal build supports Android 8.0 and later.
+2. Open the downloaded APK from Files. If Android asks, grant installation permission only to a source you trust.
+3. Choose **Update** over Enma 7.0.5 or **Install** for a new installation. The earlier debug package has a separate library. Preserve it before removing that app.
 
-If the file ends in .html, download it again using the direct APK link. If installation still fails, record the exact installer message. Preserve any existing library before removing an earlier installation.
+[APK checksum](downloads/Enma.apk.sha256) · [Build instructions and credits](README.txt) · [Privacy and terms](app/src/main/assets/enma_privacy.txt) · [GPLv3](LICENSE)
 
-## Project
+## Explore the project
 
-[Build instructions and credits](README.txt) · [Privacy and terms](app/src/main/assets/enma_privacy.txt) · [GPLv3](LICENSE)
+[How Enma works](docs/How-Enma-works.md) traces search, playback, caching, API requests and how lyric results are ranked. Online features depend on third-party services.
 
-The separate Enma.html player runs locally in a browser. It includes five generated tracks and supports local audio files.
+The [standalone browser player](Enma.html) runs locally with five generated tracks and supports local audio files. Download the HTML file and open it in a browser.
+
+Logo files are available as a [scalable icon](docs/brand/enma.svg), a [transparent mark](docs/brand/mark.svg) and a [1024 px PNG](docs/brand/enma.png).
